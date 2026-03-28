@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors AI - Hand Gesture Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🎮 Rock Paper Scissors AI</h1>
+            <p class="subtitle">Use your hand gestures to play!</p>
+        </header>
+
+        <!-- Game Area -->
+        <div class="game-area">
+            <!-- Camera Feed -->
+            <div class="camera-section">
+                <div class="video-container">
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="canvas"></canvas>
+                    <div id="gesture-label" class="gesture-label"></div>
+                </div>
+                <div class="instructions">
+                    <p>✋ Show your gesture to the camera</p>
+                    <div class="gesture-guide">
+                        <div class="gesture-item">
+                            <span class="gesture-icon">✊</span>
+                            <span>Rock</span>
+                        </div>
+                        <div class="gesture-item">
+                            <span class="gesture-icon">✋</span>
+                            <span>Paper</span>
+                        </div>
+                        <div class="gesture-item">
+                            <span class="gesture-icon">✌️</span>
+                            <span>Scissors</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Controls -->
+            <div class="controls-section">
+                <div class="round-counter" id="round-counter">
+                    Round <span id="current-round">0</span> / 10
+                </div>
+
+                <div class="score-board">
+                    <div class="score-item player-score">
+                        <h3>You</h3>
+                        <div class="score-value" id="player-score">0</div>
+                    </div>
+                    <div class="score-divider">:</div>
+                    <div class="score-item computer-score">
+                        <h3>AI</h3>
+                        <div class="score-value" id="computer-score">0</div>
+                    </div>
+                </div>
+
+                <div id="countdown" class="countdown hidden">
+                    <div class="countdown-number">3</div>
+                </div>
+
+                <div id="result-display" class="result-display hidden">
+                    <div class="result-gestures">
+                        <div class="result-item">
+                            <p>You</p>
+                            <div class="result-gesture" id="player-gesture">✊</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="result-item">
+                            <p>AI</p>
+                            <div class="result-gesture" id="computer-gesture">✋</div>
+                        </div>
+                    </div>
+                    <div class="result-text" id="result-text">You Win!</div>
+                </div>
+
+                <button id="play-button" class="play-button">
+                    <span class="button-text">Start Game (10 Rounds)</span>
+                </button>
+
+                <div id="status-message" class="status-message">
+                    Camera initializing...
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Made with ❤️ using MediaPipe Hand Tracking</p>
+        </footer>
+    </div>
+
+    <!-- MediaPipe -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+    <!-- Game Scripts -->
+    <script src="gestureRecognition.js"></script>
+    <script src="handTracking.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
